@@ -1,0 +1,188 @@
+{
+  "extName": {
+    "message": "AI在左右"
+  },
+  "extDescription": {
+    "message": "将 AI 网站停靠在浏览器侧边栏，浏览网页的同时与 AI 对话。支持右键菜单快捷发送选中文本。"
+  },
+  "langAuto": {
+    "message": "跟随浏览器"
+  },
+  "langLabel": {
+    "message": "语言"
+  },
+  "sidebarReload": {
+    "message": "刷新"
+  },
+  "sidebarOpenExternal": {
+    "message": "在新标签页打开"
+  },
+  "sidebarSettings": {
+    "message": "设置"
+  },
+  "sidebarFallbackMsg": {
+    "message": "该网站可能不支持在侧边栏中嵌入"
+  },
+  "sidebarFallbackBtn": {
+    "message": "在新标签页打开"
+  },
+  "sidebarEmptySites": {
+    "message": "暂无站点，请在设置中添加"
+  },
+  "sidebarPromptUrlSent": {
+    "message": "已通过 URL 发送"
+  },
+  "menuSendTo": {
+    "message": "发送到 AI在左右"
+  },
+  "menuOpen": {
+    "message": "打开 AI在左右"
+  },
+  "optionsTitle": {
+    "message": "AI在左右 设置"
+  },
+  "optionsSubtitle": {
+    "message": "管理侧边栏中的 AI 站点和右键菜单 Prompt 模板"
+  },
+  "optionsSites": {
+    "message": "AI 站点"
+  },
+  "optionsAddSite": {
+    "message": "+ 添加站点"
+  },
+  "optionsSitesTip": {
+    "message": "拖拽 ⠿ 调整顺序，侧边栏下拉列表将按此顺序显示。"
+  },
+  "optionsName": {
+    "message": "名称"
+  },
+  "optionsUrl": {
+    "message": "URL"
+  },
+  "optionsUrlParam": {
+    "message": "URL 参数"
+  },
+  "optionsUrlParamHint": {
+    "message": "可选，用于通过 URL 传递 Prompt"
+  },
+  "optionsSave": {
+    "message": "保存"
+  },
+  "optionsCancel": {
+    "message": "取消"
+  },
+  "optionsEdit": {
+    "message": "编辑"
+  },
+  "optionsDelete": {
+    "message": "删除"
+  },
+  "optionsTemplates": {
+    "message": "Prompt 模板"
+  },
+  "optionsAddTemplate": {
+    "message": "+ 添加模板"
+  },
+  "optionsTemplatesTip": {
+    "message": "右键选中文本后，在子菜单中显示。支持占位符：{{text}} = 选中文本，{{url}} = 页面地址，{{title}} = 页面标题。"
+  },
+  "optionsTplName": {
+    "message": "菜单名称"
+  },
+  "optionsTplText": {
+    "message": "Prompt 模板"
+  },
+  "optionsReset": {
+    "message": "恢复默认设置"
+  },
+  "optionsResetConfirm": {
+    "message": "确定要恢复默认设置吗？当前所有自定义配置将被覆盖。"
+  },
+  "optionsEmptySites": {
+    "message": "暂无站点，点击上方按钮添加。"
+  },
+  "optionsEmptyTpls": {
+    "message": "暂无模板，点击上方按钮添加。"
+  },
+  "optionsClipboard": {
+    "message": "剪贴板模式"
+  },
+  "optionsParam": {
+    "message": "参数"
+  },
+  "optionsLibrary": {
+    "message": "AI 库"
+  },
+  "optionsLibraryTip": {
+    "message": "浏览热门 AI 网站，一键添加到侧边栏。"
+  },
+  "optionsLibAdded": {
+    "message": "已添加"
+  },
+  "optionsLibAdd": {
+    "message": "添加"
+  },
+  "tabSites": {
+    "message": "AI 站点"
+  },
+  "tabContextMenu": {
+    "message": "右键菜单"
+  },
+  "tabAbout": {
+    "message": "关于"
+  },
+  "optionsMySites": {
+    "message": "我的站点"
+  },
+  "optionsLibName": {
+    "message": "AI 站点库"
+  },
+  "optionsShowCtx": {
+    "message": "显示右键菜单"
+  },
+  "optionsShowCtxTip": {
+    "message": "开启后，选中文本右键时会显示「发送到 AI在左右」菜单。"
+  },
+  "aboutDesc": {
+    "message": "AI在左右 让你将 AI 网站停靠在浏览器侧边栏，浏览网页的同时与 AI 对话，并通过右键菜单快速发送选中文本。"
+  },
+  "aboutVersion": {
+    "message": "版本"
+  },
+  "aboutAuthor": {
+    "message": "作者"
+  },
+  "aboutCopyright": {
+    "message": "© 2026 AI在左右. 保留所有权利。"
+  },
+  "aboutDisclaimer": {
+    "message": "本扩展不直接提供任何 AI 服务，所有 AI 能力均由第三方网站提供。本扩展不收集、不存储、不传输任何用户数据。所有配置仅保存在浏览器本地。"
+  },
+  "aboutPrivacy": {
+    "message": "隐私说明：本扩展不收集任何个人数据。站点配置和 Prompt 模板仅存储在浏览器本地存储（chrome.storage.sync）中。"
+  },
+  "catChat": {
+    "message": "对话聊天"
+  },
+  "catChinese": {
+    "message": "国产 AI"
+  },
+  "catCode": {
+    "message": "编程开发"
+  },
+  "catImage": {
+    "message": "图像生成"
+  },
+  "catSearch": {
+    "message": "搜索研究"
+  },
+  "catWriting": {
+    "message": "写作助手"
+  },
+  "catMedia": {
+    "message": "视频音乐"
+  },
+  "catOther": {
+    "message": "其他"
+  }
+}

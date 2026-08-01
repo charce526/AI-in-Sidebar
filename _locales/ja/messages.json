@@ -1,0 +1,188 @@
+{
+  "extName": {
+    "message": "AI in Sidebar"
+  },
+  "extDescription": {
+    "message": "AIサイトをブラウザのサイドバーにドック。ウェブ閲覧しながらAIと会話。右クリックで選択テキストを送信。"
+  },
+  "langAuto": {
+    "message": "ブラウザに従う"
+  },
+  "langLabel": {
+    "message": "言語"
+  },
+  "sidebarReload": {
+    "message": "再読み込み"
+  },
+  "sidebarOpenExternal": {
+    "message": "新しいタブで開く"
+  },
+  "sidebarSettings": {
+    "message": "設定"
+  },
+  "sidebarFallbackMsg": {
+    "message": "このサイトはサイドバーへの埋め込みに対応していない可能性があります"
+  },
+  "sidebarFallbackBtn": {
+    "message": "新しいタブで開く"
+  },
+  "sidebarEmptySites": {
+    "message": "サイトが設定されていません。設定で追加してください。"
+  },
+  "sidebarPromptUrlSent": {
+    "message": "URLで送信しました"
+  },
+  "menuSendTo": {
+    "message": "AI in Sidebar に送信"
+  },
+  "menuOpen": {
+    "message": "AI in Sidebar を開く"
+  },
+  "optionsTitle": {
+    "message": "AI in Sidebar 設定"
+  },
+  "optionsSubtitle": {
+    "message": "サイドバーのAIサイトと右クリックPromptテンプレートを管理"
+  },
+  "optionsSites": {
+    "message": "AIサイト"
+  },
+  "optionsAddSite": {
+    "message": "+ サイトを追加"
+  },
+  "optionsSitesTip": {
+    "message": "⠿ をドラッグして順序を変更。サイドバーのドロップダウンに反映されます。"
+  },
+  "optionsName": {
+    "message": "名前"
+  },
+  "optionsUrl": {
+    "message": "URL"
+  },
+  "optionsUrlParam": {
+    "message": "URLパラメータ"
+  },
+  "optionsUrlParamHint": {
+    "message": "任意。URL経由でPromptを渡す場合に使用"
+  },
+  "optionsSave": {
+    "message": "保存"
+  },
+  "optionsCancel": {
+    "message": "キャンセル"
+  },
+  "optionsEdit": {
+    "message": "編集"
+  },
+  "optionsDelete": {
+    "message": "削除"
+  },
+  "optionsTemplates": {
+    "message": "Promptテンプレート"
+  },
+  "optionsAddTemplate": {
+    "message": "+ テンプレートを追加"
+  },
+  "optionsTemplatesTip": {
+    "message": "右クリックサブメニューに表示。プレースホルダー：{{text}} = 選択テキスト、{{url}} = ページURL、{{title}} = ページタイトル。"
+  },
+  "optionsTplName": {
+    "message": "メニュー名"
+  },
+  "optionsTplText": {
+    "message": "Promptテンプレート"
+  },
+  "optionsReset": {
+    "message": "デフォルトに戻す"
+  },
+  "optionsResetConfirm": {
+    "message": "すべての設定をデフォルトに戻しますか？カスタマイズ内容は上書きされます。"
+  },
+  "optionsEmptySites": {
+    "message": "サイトがありません。上のボタンで追加してください。"
+  },
+  "optionsEmptyTpls": {
+    "message": "テンプレートがありません。上のボタンで追加してください。"
+  },
+  "optionsClipboard": {
+    "message": "クリップボードモード"
+  },
+  "optionsParam": {
+    "message": "パラメータ"
+  },
+  "optionsLibrary": {
+    "message": "AIライブラリ"
+  },
+  "optionsLibraryTip": {
+    "message": "人気のAIサイトを閲覧し、ワンクリックでサイドバーに追加。"
+  },
+  "optionsLibAdded": {
+    "message": "追加済み"
+  },
+  "optionsLibAdd": {
+    "message": "追加"
+  },
+  "tabSites": {
+    "message": "AIサイト"
+  },
+  "tabContextMenu": {
+    "message": "右クリックメニュー"
+  },
+  "tabAbout": {
+    "message": "について"
+  },
+  "optionsMySites": {
+    "message": "マイサイト"
+  },
+  "optionsLibName": {
+    "message": "AIサイトライブラリ"
+  },
+  "optionsShowCtx": {
+    "message": "右クリックメニューを表示"
+  },
+  "optionsShowCtxTip": {
+    "message": "有効にすると、テキスト選択時の右クリックで「AI in Sidebar に送信」メニューが表示されます。"
+  },
+  "aboutDesc": {
+    "message": "AI in Sidebar はブラウザのサイドバーにAIサイトをドックし、ウェブ閲覧中にAIと会話したり、右クリックで選択テキストをAIに送信できる拡張機能です。"
+  },
+  "aboutVersion": {
+    "message": "バージョン"
+  },
+  "aboutAuthor": {
+    "message": "作者"
+  },
+  "aboutCopyright": {
+    "message": "© 2026 AI in Sidebar. All rights reserved."
+  },
+  "aboutDisclaimer": {
+    "message": "本拡張機能はAIサービスを直接提供しません。すべてのAI機能は第三者のウェブサイトにより提供されます。本拡張機能はユーザーデータの収集・保存・送信を行いません。すべての設定はブラウザのローカルに保存されます。"
+  },
+  "aboutPrivacy": {
+    "message": "プライバシー：本拡張機能は個人データを収集しません。サイト設定とPromptテンプレートはブラウザのローカルストレージ（chrome.storage.sync）にのみ保存されます。"
+  },
+  "catChat": {
+    "message": "チャットボット"
+  },
+  "catChinese": {
+    "message": "中国AI"
+  },
+  "catCode": {
+    "message": "コーディング"
+  },
+  "catImage": {
+    "message": "画像生成"
+  },
+  "catSearch": {
+    "message": "検索・リサーチ"
+  },
+  "catWriting": {
+    "message": "ライティング"
+  },
+  "catMedia": {
+    "message": "動画・音楽"
+  },
+  "catOther": {
+    "message": "その他"
+  }
+}

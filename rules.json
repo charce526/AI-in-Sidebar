@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "responseHeaders": [
+        { "header": "X-Frame-Options", "operation": "remove" },
+        { "header": "Content-Security-Policy", "operation": "remove" }
+      ]
+    },
+    "condition": {
+      "requestDomains": [
+        "chatgpt.com",
+        "claude.ai",
+        "gemini.google.com",
+        "grok.com",
+        "doubao.com",
+        "tongyi.aliyun.com",
+        "yuanbao.tencent.com",
+        "chat.deepseek.com"
+      ],
+      "resourceTypes": ["sub_frame"]
+    }
+  }
+]

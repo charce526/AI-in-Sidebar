@@ -1,0 +1,14 @@
+# Chrome-generated
+_metadata/
+
+# Dev tools
+scripts/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Editor
+.vscode/
+*.swp
+*.swo

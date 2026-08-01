@@ -1,0 +1,188 @@
+{
+  "extName": {
+    "message": "AI in Sidebar"
+  },
+  "extDescription": {
+    "message": "AI 사이트를 브라우저 사이드바에 도킹하고, 웹 서핑 중 AI와 대화하세요. 오른쪽 클릭으로 선택한 텍스트를 전송할 수 있습니다."
+  },
+  "langAuto": {
+    "message": "브라우저 따르기"
+  },
+  "langLabel": {
+    "message": "언어"
+  },
+  "sidebarReload": {
+    "message": "새로고침"
+  },
+  "sidebarOpenExternal": {
+    "message": "새 탭에서 열기"
+  },
+  "sidebarSettings": {
+    "message": "설정"
+  },
+  "sidebarFallbackMsg": {
+    "message": "이 사이트는 사이드바 임베딩을 지원하지 않을 수 있습니다"
+  },
+  "sidebarFallbackBtn": {
+    "message": "새 탭에서 열기"
+  },
+  "sidebarEmptySites": {
+    "message": "설정된 사이트가 없습니다. 설정에서 추가하세요."
+  },
+  "sidebarPromptUrlSent": {
+    "message": "URL로 전송됨"
+  },
+  "menuSendTo": {
+    "message": "AI in Sidebar로 보내기"
+  },
+  "menuOpen": {
+    "message": "AI in Sidebar 열기"
+  },
+  "optionsTitle": {
+    "message": "AI in Sidebar 설정"
+  },
+  "optionsSubtitle": {
+    "message": "사이드바 AI 사이트와 오른쪽 클릭 Prompt 템플릿 관리"
+  },
+  "optionsSites": {
+    "message": "AI 사이트"
+  },
+  "optionsAddSite": {
+    "message": "+ 사이트 추가"
+  },
+  "optionsSitesTip": {
+    "message": "⠿ 을 드래그하여 순서 변경. 사이드바 드롭다운에 반영됩니다."
+  },
+  "optionsName": {
+    "message": "이름"
+  },
+  "optionsUrl": {
+    "message": "URL"
+  },
+  "optionsUrlParam": {
+    "message": "URL 매개변수"
+  },
+  "optionsUrlParamHint": {
+    "message": "선택 사항. URL을 통해 Prompt를 전달할 때 사용"
+  },
+  "optionsSave": {
+    "message": "저장"
+  },
+  "optionsCancel": {
+    "message": "취소"
+  },
+  "optionsEdit": {
+    "message": "편집"
+  },
+  "optionsDelete": {
+    "message": "삭제"
+  },
+  "optionsTemplates": {
+    "message": "Prompt 템플릿"
+  },
+  "optionsAddTemplate": {
+    "message": "+ 템플릿 추가"
+  },
+  "optionsTemplatesTip": {
+    "message": "오른쪽 클릭 하위 메뉴에 표시됩니다. 자리 표시자: {{text}} = 선택한 텍스트, {{url}} = 페이지 URL, {{title}} = 페이지 제목."
+  },
+  "optionsTplName": {
+    "message": "메뉴 이름"
+  },
+  "optionsTplText": {
+    "message": "Prompt 템플릿"
+  },
+  "optionsReset": {
+    "message": "기본값으로 재설정"
+  },
+  "optionsResetConfirm": {
+    "message": "모든 설정을 기본값으로 재설정하시겠습니까? 사용자 정의 설정이 덮어쓰여집니다."
+  },
+  "optionsEmptySites": {
+    "message": "사이트가 없습니다. 위 버튼으로 추가하세요."
+  },
+  "optionsEmptyTpls": {
+    "message": "템플릿이 없습니다. 위 버튼으로 추가하세요."
+  },
+  "optionsClipboard": {
+    "message": "클립보드 모드"
+  },
+  "optionsParam": {
+    "message": "매개변수"
+  },
+  "optionsLibrary": {
+    "message": "AI 라이브러리"
+  },
+  "optionsLibraryTip": {
+    "message": "인기 AI 사이트를 둘러보고 원클릭으로 사이드바에 추가하세요."
+  },
+  "optionsLibAdded": {
+    "message": "추가됨"
+  },
+  "optionsLibAdd": {
+    "message": "추가"
+  },
+  "tabSites": {
+    "message": "AI 사이트"
+  },
+  "tabContextMenu": {
+    "message": "컨텍스트 메뉴"
+  },
+  "tabAbout": {
+    "message": "정보"
+  },
+  "optionsMySites": {
+    "message": "내 사이트"
+  },
+  "optionsLibName": {
+    "message": "AI 사이트 라이브러리"
+  },
+  "optionsShowCtx": {
+    "message": "컨텍스트 메뉴 표시"
+  },
+  "optionsShowCtxTip": {
+    "message": "활성화하면 텍스트 선택 후 오른쪽 클릭 시 \"AI in Sidebar로 보내기\" 메뉴가 표시됩니다."
+  },
+  "aboutDesc": {
+    "message": "AI in Sidebar는 브라우저 사이드바에 AI 사이트를 도킹하고, 웹 서핑 중 AI와 대화하며, 오른쪽 클릭으로 선택한 텍스트를 AI에 전송할 수 있는 확장 프로그램입니다."
+  },
+  "aboutVersion": {
+    "message": "버전"
+  },
+  "aboutAuthor": {
+    "message": "작성자"
+  },
+  "aboutCopyright": {
+    "message": "© 2026 AI in Sidebar. All rights reserved."
+  },
+  "aboutDisclaimer": {
+    "message": "이 확장 프로그램은 AI 서비스를 직접 제공하지 않습니다. 모든 AI 기능은 제3자 웹사이트에서 제공합니다. 이 확장 프로그램은 사용자 데이터를 수집, 저장, 전송하지 않습니다. 모든 설정은 브라우저 로컬에 저장됩니다."
+  },
+  "aboutPrivacy": {
+    "message": "개인정보: 이 확장 프로그램은 개인 데이터를 수집하지 않습니다. 사이트 설정과 Prompt 템플릿은 브라우저 로컬 저장소(chrome.storage.sync)에만 저장됩니다."
+  },
+  "catChat": {
+    "message": "챗봇"
+  },
+  "catChinese": {
+    "message": "중국 AI"
+  },
+  "catCode": {
+    "message": "코딩"
+  },
+  "catImage": {
+    "message": "이미지 생성"
+  },
+  "catSearch": {
+    "message": "검색 및 리서치"
+  },
+  "catWriting": {
+    "message": "글쓰기"
+  },
+  "catMedia": {
+    "message": "영상 및 음악"
+  },
+  "catOther": {
+    "message": "기타"
+  }
+}

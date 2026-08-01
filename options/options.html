@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI in Sidebar Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1 data-i18n="optionsTitle"></h1>
+      <div class="lang-picker">
+        <label for="lang-select" data-i18n="langLabel"></label>
+        <select id="lang-select"></select>
+      </div>
+    </header>
+
+    <!-- 页签导航 -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="sites" data-i18n="tabSites"></button>
+      <button class="tab" data-tab="ctxmenu" data-i18n="tabContextMenu"></button>
+      <button class="tab" data-tab="about" data-i18n="tabAbout"></button>
+    </nav>
+
+    <!-- ========== 页签 1：AI 站点 ========== -->
+    <div id="tab-sites" class="tab-panel active">
+      <div class="sites-layout">
+        <!-- 左：我的站点（sticky） -->
+        <div class="sites-left">
+          <div class="card">
+            <div class="card-header">
+              <h2 data-i18n="optionsMySites"></h2>
+              <button id="btn-add-site" class="btn btn-accent btn-sm" data-i18n="optionsAddSite"></button>
+            </div>
+            <p class="card-tip" data-i18n="optionsSitesTip"></p>
+            <ul id="site-list" class="item-list"></ul>
+
+            <form id="site-form" class="item-form hidden">
+              <input type="hidden" id="site-edit-id">
+              <div class="form-row">
+                <label for="site-name" data-i18n="optionsName"></label>
+                <input type="text" id="site-name" placeholder="ChatGPT" required>
+              </div>
+              <div class="form-row">
+                <label for="site-url" data-i18n="optionsUrl"></label>
+                <input type="url" id="site-url" placeholder="https://chatgpt.com/" required>
+              </div>
+              <div class="form-row">
+                <label for="site-param">
+                  <span data-i18n="optionsUrlParam"></span>
+                  <span class="label-hint" data-i18n="optionsUrlParamHint"></span>
+                </label>
+                <input type="text" id="site-param" placeholder="q">
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-accent" id="site-submit" data-i18n="optionsSave"></button>
+                <button type="button" class="btn" id="site-cancel" data-i18n="optionsCancel"></button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 右：AI 站点库 -->
+        <div class="sites-right">
+          <div class="card">
+            <div class="card-header">
+              <h2 data-i18n="optionsLibName"></h2>
+            </div>
+            <p class="card-tip" data-i18n="optionsLibraryTip"></p>
+            <div id="lib-filters" class="lib-filters"></div>
+            <div id="lib-grid" class="lib-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== 页签 2：右键菜单 ========== -->
+    <div id="tab-ctxmenu" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 data-i18n="tabContextMenu"></h2>
+        </div>
+        <label class="toggle-row">
+          <span class="toggle-label">
+            <strong data-i18n="optionsShowCtx"></strong>
+            <small data-i18n="optionsShowCtxTip"></small>
+          </span>
+          <input type="checkbox" id="ctx-toggle" checked>
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 data-i18n="optionsTemplates"></h2>
+          <button id="btn-add-tpl" class="btn btn-accent btn-sm" data-i18n="optionsAddTemplate"></button>
+        </div>
+        <p class="card-tip" data-i18n="optionsTemplatesTip"></p>
+        <ul id="tpl-list" class="item-list"></ul>
+
+        <form id="tpl-form" class="item-form hidden">
+          <input type="hidden" id="tpl-edit-id">
+          <div class="form-row">
+            <label for="tpl-name" data-i18n="optionsTplName"></label>
+            <input type="text" id="tpl-name" required>
+          </div>
+          <div class="form-row">
+            <label for="tpl-text" data-i18n="optionsTplText"></label>
+            <textarea id="tpl-text" rows="3" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-accent" id="tpl-submit" data-i18n="optionsSave"></button>
+            <button type="button" class="btn" id="tpl-cancel" data-i18n="optionsCancel"></button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========== 页签 3：关于 ========== -->
+    <div id="tab-about" class="tab-panel">
+      <div class="card about-card">
+        <img src="../icons/icon128.png" alt="AI in Sidebar" class="about-icon">
+        <h2 class="about-name">AI in Sidebar</h2>
+        <p class="about-ver" id="about-version"></p>
+        <p class="about-desc" data-i18n="aboutDesc"></p>
+
+        <div class="about-meta">
+          <span data-i18n="aboutAuthor"></span>: charce526
+        </div>
+        <div class="about-meta">
+          <a href="https://github.com/charce526/AI-in-Sidebar" target="_blank" rel="noopener">github.com/charce526/AI-in-Sidebar</a>
+        </div>
+
+        <hr class="about-hr">
+        <p class="about-legal" data-i18n="aboutDisclaimer"></p>
+        <p class="about-legal" data-i18n="aboutPrivacy"></p>
+        <p class="about-copyright" data-i18n="aboutCopyright"></p>
+      </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer class="page-footer">
+      <button id="btn-reset" class="btn btn-danger" data-i18n="optionsReset"></button>
+    </footer>
+  </div>
+
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/ai-catalog.js"></script>
+  <script src="../lib/i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

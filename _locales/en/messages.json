@@ -1,0 +1,188 @@
+{
+  "extName": {
+    "message": "AI in Sidebar"
+  },
+  "extDescription": {
+    "message": "Dock AI websites in your browser sidebar. Chat with AI while browsing. Right-click to send selected text."
+  },
+  "langAuto": {
+    "message": "Follow Browser"
+  },
+  "langLabel": {
+    "message": "Language"
+  },
+  "sidebarReload": {
+    "message": "Reload"
+  },
+  "sidebarOpenExternal": {
+    "message": "Open in new tab"
+  },
+  "sidebarSettings": {
+    "message": "Settings"
+  },
+  "sidebarFallbackMsg": {
+    "message": "This site may not support sidebar embedding"
+  },
+  "sidebarFallbackBtn": {
+    "message": "Open in new tab"
+  },
+  "sidebarEmptySites": {
+    "message": "No sites configured. Add some in Settings."
+  },
+  "sidebarPromptUrlSent": {
+    "message": "Sent via URL"
+  },
+  "menuSendTo": {
+    "message": "Send to AI in Sidebar"
+  },
+  "menuOpen": {
+    "message": "Open AI in Sidebar"
+  },
+  "optionsTitle": {
+    "message": "AI in Sidebar Settings"
+  },
+  "optionsSubtitle": {
+    "message": "Manage AI sites and right-click prompt templates"
+  },
+  "optionsSites": {
+    "message": "AI Sites"
+  },
+  "optionsAddSite": {
+    "message": "+ Add Site"
+  },
+  "optionsSitesTip": {
+    "message": "Drag ⠿ to reorder. The sidebar dropdown follows this order."
+  },
+  "optionsName": {
+    "message": "Name"
+  },
+  "optionsUrl": {
+    "message": "URL"
+  },
+  "optionsUrlParam": {
+    "message": "URL Param"
+  },
+  "optionsUrlParamHint": {
+    "message": "Optional, for delivering prompts via URL"
+  },
+  "optionsSave": {
+    "message": "Save"
+  },
+  "optionsCancel": {
+    "message": "Cancel"
+  },
+  "optionsEdit": {
+    "message": "Edit"
+  },
+  "optionsDelete": {
+    "message": "Delete"
+  },
+  "optionsTemplates": {
+    "message": "Prompt Templates"
+  },
+  "optionsAddTemplate": {
+    "message": "+ Add Template"
+  },
+  "optionsTemplatesTip": {
+    "message": "Shown in the right-click submenu. Placeholders: {{text}} = selected text, {{url}} = page URL, {{title}} = page title."
+  },
+  "optionsTplName": {
+    "message": "Menu Name"
+  },
+  "optionsTplText": {
+    "message": "Prompt Template"
+  },
+  "optionsReset": {
+    "message": "Reset to Defaults"
+  },
+  "optionsResetConfirm": {
+    "message": "Reset all settings to defaults? Your customizations will be overwritten."
+  },
+  "optionsEmptySites": {
+    "message": "No sites yet. Click the button above to add one."
+  },
+  "optionsEmptyTpls": {
+    "message": "No templates yet. Click the button above to add one."
+  },
+  "optionsClipboard": {
+    "message": "Clipboard mode"
+  },
+  "optionsParam": {
+    "message": "Param"
+  },
+  "optionsLibrary": {
+    "message": "AI Library"
+  },
+  "optionsLibraryTip": {
+    "message": "Browse popular AI sites and add them to your sidebar with one click."
+  },
+  "optionsLibAdded": {
+    "message": "Added"
+  },
+  "optionsLibAdd": {
+    "message": "Add"
+  },
+  "tabSites": {
+    "message": "AI Sites"
+  },
+  "tabContextMenu": {
+    "message": "Context Menu"
+  },
+  "tabAbout": {
+    "message": "About"
+  },
+  "optionsMySites": {
+    "message": "My Sites"
+  },
+  "optionsLibName": {
+    "message": "AI Site Library"
+  },
+  "optionsShowCtx": {
+    "message": "Show context menu"
+  },
+  "optionsShowCtxTip": {
+    "message": "When enabled, right-clicking selected text shows the \"Send to AI in Sidebar\" menu."
+  },
+  "aboutDesc": {
+    "message": "AI in Sidebar lets you dock AI websites in the browser's side panel, chat with AI while browsing, and send selected text to AI via the right-click menu."
+  },
+  "aboutVersion": {
+    "message": "Version"
+  },
+  "aboutAuthor": {
+    "message": "Author"
+  },
+  "aboutCopyright": {
+    "message": "© 2026 AI in Sidebar. All rights reserved."
+  },
+  "aboutDisclaimer": {
+    "message": "This extension does not provide any AI services directly. All AI capabilities are provided by third-party websites. This extension does not collect, store, or transmit any user data. All settings are stored locally in your browser."
+  },
+  "aboutPrivacy": {
+    "message": "Privacy: This extension does not collect any personal data. Site configurations and prompt templates are stored only in your browser's local storage (chrome.storage.sync)."
+  },
+  "catChat": {
+    "message": "Chatbots"
+  },
+  "catChinese": {
+    "message": "Chinese AI"
+  },
+  "catCode": {
+    "message": "Coding"
+  },
+  "catImage": {
+    "message": "Image Generation"
+  },
+  "catSearch": {
+    "message": "Search & Research"
+  },
+  "catWriting": {
+    "message": "Writing"
+  },
+  "catMedia": {
+    "message": "Video & Music"
+  },
+  "catOther": {
+    "message": "Other"
+  }
+}
