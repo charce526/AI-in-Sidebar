@@ -27,7 +27,11 @@
 
 ## 安装 / Installation
 
-### 方式一：开发者模式加载（推荐）
+### 方式一：从扩展商店安装（推荐）
+
+- **Microsoft Edge Add-ons**：[AI in Sidebar](https://microsoftedge.microsoft.com/addons/detail/nafplkjaholfgifolndegnapcacpioac)
+
+### 方式二：开发者模式加载
 
 1. 下载本仓库源码或 Release 中的 `.zip` 压缩包并解压
 2. 打开浏览器，访问 `chrome://extensions`（Edge 为 `edge://extensions`）
@@ -35,7 +39,7 @@
 4. 点击「加载已解压的扩展程序」，选择解压后的文件夹
 5. 工具栏出现扩展图标即安装成功
 
-### 方式二：从 Release 安装
+### 方式三：从 Release 安装
 
 1. 前往 [Releases](https://github.com/charce526/AI-in-Sidebar/releases) 下载最新 `.zip`
 2. 解压后按上述步骤加载
