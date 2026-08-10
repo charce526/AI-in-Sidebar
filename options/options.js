@@ -42,6 +42,7 @@
   const btnReset    = document.getElementById('btn-reset');
   const libFilters  = document.getElementById('lib-filters');
   const libGrid     = document.getElementById('lib-grid');
+  const startupSite = document.getElementById('startup-site');
 
   /* ================= 状态 ================= */
 
@@ -65,6 +66,7 @@
 
   function renderSites() {
     siteList.innerHTML = '';
+    renderStartupSite();
 
     if (sites.length === 0) {
       siteList.innerHTML = `<li class="empty-state">${esc(t('optionsEmptySites'))}</li>`;
@@ -89,7 +91,32 @@
       `;
       siteList.appendChild(li);
     });
+
   }
+
+  async function renderStartupSite() {
+    const selected = await getSetting('startupSite', 'last');
+    startupSite.innerHTML = '';
+
+    const lastOption = document.createElement('option');
+    lastOption.value = 'last';
+    lastOption.textContent = t('optionsStartupLast');
+    startupSite.appendChild(lastOption);
+
+    for (const site of sites) {
+      const option = document.createElement('option');
+      option.value = site.id;
+      option.textContent = site.name;
+      startupSite.appendChild(option);
+    }
+
+    startupSite.value = sites.some(site => site.id === selected) ? selected : 'last';
+    if (startupSite.value !== selected) await saveSetting('startupSite', 'last');
+  }
+
+  startupSite.addEventListener('change', () => {
+    saveSetting('startupSite', startupSite.value);
+  });
 
   /* ================= 模板列表 ================= */
 
@@ -351,6 +378,7 @@
     renderTemplates();
     renderLibrary();
     ctxToggle.checked = true;
+    startupSite.value = 'last';
     chrome.storage.sync.set({ showContextMenu: true });
   });
 

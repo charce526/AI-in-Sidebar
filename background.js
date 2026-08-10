@@ -17,9 +17,25 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     await saveSites(structuredClone(DEFAULT_SITES));
     await saveTemplates(structuredClone(DEFAULT_TEMPLATES));
   }
-  rebuildContextMenus();
-  syncHeaderRules();
+  await migrateSiteUrls();
+  await rebuildContextMenus();
+  await syncHeaderRules();
 });
+
+/** 将已有用户配置中的千问旧地址迁移到当前官网。 */
+async function migrateSiteUrls() {
+  const sites = await getSites();
+  let changed = false;
+
+  for (const site of sites) {
+    if (site.id === 'qwen' && /^https:\/\/tongyi\.aliyun\.com\/qianwen\/?/.test(site.url)) {
+      site.url = 'https://www.qianwen.com/';
+      changed = true;
+    }
+  }
+
+  if (changed) await saveSites(sites);
+}
 
 /* ================= 右键菜单 ================= */
 
@@ -132,6 +148,9 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 
   // Prompt 模板
   if (typeof info.menuItemId === 'string' && info.menuItemId.startsWith('tpl-')) {
+    // 必须在右键点击的用户手势仍有效时立即请求打开侧边栏。
+    // 如果先等待 storage 读取，Chrome 可能拒绝 sidePanel.open()。
+    const openPromise = openSidePanel(tab);
     const tplId = info.menuItemId.slice(4);
     const templates = await getTemplates();
     const tpl = templates.find(t => t.id === tplId);
@@ -142,8 +161,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       .replace(/\{\{url\}\}/g, tab ? tab.url || '' : '')
       .replace(/\{\{title\}\}/g, tab ? tab.title || '' : '');
 
-    // 先打开侧边栏
-    await openSidePanel(tab);
+    await openPromise;
 
     // 写入 session storage，侧边栏会监听并消费
     await chrome.storage.session.set({

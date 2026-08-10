@@ -32,6 +32,12 @@
   "sidebarPromptUrlSent": {
     "message": "URLで送信しました"
   },
+  "sidebarPromptFillSent": {
+    "message": "自動入力を試みました。必要なら手動でコピーできます"
+  },
+  "sidebarCopy": {
+    "message": "コピー"
+  },
   "menuSendTo": {
     "message": "AI in Sidebar に送信"
   },
@@ -163,6 +169,15 @@
   },
   "catChat": {
     "message": "チャットボット"
+  },
+  "optionsStartupSite": {
+    "message": "サイドバー起動時"
+  },
+  "optionsStartupSiteTip": {
+    "message": "特定の AI サイト、または最後に使用したサイトを開きます。"
+  },
+  "optionsStartupLast": {
+    "message": "最後に使用した AI サイト"
   },
   "catChinese": {
     "message": "中国AI"

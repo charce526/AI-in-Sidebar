@@ -128,4 +128,4 @@ AI-in-Sidebar/
 
 ## 许可证 / License
 
-MIT License
+Apache License 2.0

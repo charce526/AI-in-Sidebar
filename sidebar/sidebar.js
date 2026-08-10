@@ -29,15 +29,16 @@
   let currentSite = null;
   let lastPrompt = '';
   let pendingPrompt = null;
+  let frameReady = false;
 
   /* ================= 站点管理 ================= */
 
   async function loadSites() {
     sites = await getSites();
-    renderSelect();
+    await renderSelect();
   }
 
-  function renderSelect() {
+  async function renderSelect() {
     siteSelect.innerHTML = '';
 
     if (sites.length === 0) {
@@ -56,8 +57,10 @@
       siteSelect.appendChild(opt);
     }
 
+    const startupSite = await getSetting('startupSite', 'last');
     const saved = localStorage.getItem('ai-sidebar-current');
-    const target = sites.find(s => s.id === saved) || sites[0];
+    const targetId = startupSite === 'last' ? saved : startupSite;
+    const target = sites.find(s => s.id === targetId) || sites[0];
     siteSelect.value = target.id;
     switchSite(target.id);
   }
@@ -78,6 +81,7 @@
 
   function setSrc(url) {
     clearTimeout(loadTimer);
+    frameReady = false;
     aiFrame.src = url;
 
     loadTimer = setTimeout(() => {
@@ -88,6 +92,7 @@
   aiFrame.addEventListener('load', () => {
     clearTimeout(loadTimer);
     if (!aiFrame.src || aiFrame.src === 'about:blank') return;
+    frameReady = true;
     hideFallback();
 
     if (pendingPrompt) {
@@ -131,7 +136,8 @@
       return;
     }
 
-    // postMessage → content.js 填入对话框（静默，无需提示条）
+    // postMessage → content.js 尝试填入，同时始终提供手动复制兜底。
+    showPromptBar(templateName, text, t('sidebarPromptFillSent'));
     try {
       aiFrame.contentWindow.postMessage(
         { type: 'ai-sidebar-fill', text: text },
@@ -141,7 +147,7 @@
   }
 
   function handlePrompt(text, templateName) {
-    if (aiFrame.src && aiFrame.src !== 'about:blank') {
+    if (frameReady) {
       deliverPrompt(text, templateName);
     } else {
       pendingPrompt = { text, templateName };
@@ -152,11 +158,6 @@
     promptLabel.textContent = `「${label}」${method}`;
     promptText.textContent = text;
     promptBar.classList.remove('hidden');
-
-    clearTimeout(showPromptBar._timer);
-    showPromptBar._timer = setTimeout(() => {
-      promptBar.classList.add('hidden');
-    }, 8000);
   }
 
   /* ---------- 监听 session storage ---------- */
@@ -195,7 +196,7 @@
     if (lastPrompt) {
       navigator.clipboard.writeText(lastPrompt).catch(() => {});
       btnCopy.textContent = '✓';
-      setTimeout(() => { btnCopy.textContent = t('optionsEdit') === 'Edit' ? 'Copy' : '复制'; }, 1500);
+      setTimeout(() => { btnCopy.textContent = t('sidebarCopy'); }, 1500);
     }
   });
 
@@ -208,7 +209,7 @@
   (async () => {
     await initI18n();
     applyI18n();
-    loadSites();
+    await loadSites();
 
     const result = await chrome.storage.session.get('pendingPrompt');
     if (result.pendingPrompt) {

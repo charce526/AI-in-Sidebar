@@ -32,6 +32,12 @@
   "sidebarPromptUrlSent": {
     "message": "Sent via URL"
   },
+  "sidebarPromptFillSent": {
+    "message": "was filled automatically; copy manually if needed"
+  },
+  "sidebarCopy": {
+    "message": "Copy"
+  },
   "menuSendTo": {
     "message": "Send to AI in Sidebar"
   },
@@ -163,6 +169,15 @@
   },
   "catChat": {
     "message": "Chatbots"
+  },
+  "optionsStartupSite": {
+    "message": "Open on startup"
+  },
+  "optionsStartupSiteTip": {
+    "message": "Choose a fixed AI site or reopen the site you used last."
+  },
+  "optionsStartupLast": {
+    "message": "Last used AI site"
   },
   "catChinese": {
     "message": "Chinese AI"

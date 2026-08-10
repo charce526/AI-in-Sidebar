@@ -26,7 +26,7 @@
     // 豆包
     { host: 'doubao.com',            sels: ['textarea', '[contenteditable="true"]'] },
     // 通义千问
-    { host: 'tongyi.aliyun.com',     sels: ['textarea', '[contenteditable="true"]'] },
+    { host: 'qianwen.com',           sels: ['[data-slate-editor="true"][contenteditable="true"]'] },
     // 腾讯元宝
     { host: 'yuanbao.tencent.com',   sels: ['textarea', '[contenteditable="true"]'] },
     // Copilot
@@ -103,21 +103,104 @@
       el.dispatchEvent(new Event('change', { bubbles: true }));
 
     } else if (el.isContentEditable) {
-      // contenteditable（ChatGPT / Claude / Gemini 等）
-      // execCommand 虽已废弃，但能正确触发各框架的事件链
-      el.textContent = '';
-      el.focus();
-      const ok = document.execCommand('insertText', false, text);
-      if (!ok || !el.textContent) {
-        // 兜底
-        el.textContent = text;
-        el.dispatchEvent(new InputEvent('input', {
-          bubbles: true,
-          inputType: 'insertText',
-          data: text,
-        }));
+      if (el.matches('[data-slate-editor="true"]')) {
+        fillSlateEditor(el, text);
+      } else {
+        fillContentEditable(el, text);
       }
     }
+  }
+
+  /**
+   * Slate 编辑器必须通过自身的粘贴事件更新内部 document model。
+   * 直接改 contenteditable DOM 会出现“看得到文字，但发送的是旧内容”。
+   */
+  function fillSlateEditor(el, text) {
+    el.focus();
+    selectEditorContents(el);
+
+    const transfer = new DataTransfer();
+    transfer.setData('text/plain', text);
+    const pasteEvent = new ClipboardEvent('paste', {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      clipboardData: transfer,
+    });
+
+    // Slate 的 onPaste 会 preventDefault 并把数据写入编辑器状态。
+    const handled = !el.dispatchEvent(pasteEvent);
+    if (handled) return;
+
+    // 某些 Slate 版本没有注册 paste handler，改走 beforeinput。
+    const beforeInput = new InputEvent('beforeinput', {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      inputType: 'insertText',
+      data: text,
+    });
+    const inputHandled = !el.dispatchEvent(beforeInput);
+    if (!inputHandled) fillContentEditable(el, text);
+  }
+
+  function selectEditorContents(el) {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    document.dispatchEvent(new Event('selectionchange'));
+    return selection;
+  }
+
+  /**
+   * 替换 contenteditable 内容，同时让 React / Vue / ProseMirror / Lexical
+   * 收到浏览器编辑操作产生的事件。不能先直接设置 textContent：那只会改变
+   * 可见 DOM，编辑器内部状态仍可能保留旧值（千问会因此保持发送按钮禁用）。
+   */
+  function fillContentEditable(el, text) {
+    el.focus();
+
+    // 先通过 Selection 选中编辑器内容，再让浏览器执行替换。
+    // 相比直接清空 textContent，这也能正确保留多行 Prompt（元宝）。
+    const selection = selectEditorContents(el);
+
+    let inserted = false;
+    try {
+      inserted = document.execCommand('insertText', false, text);
+    } catch (_) { /* 使用下方兜底 */ }
+
+    if (!inserted || !editableText(el)) {
+      // 不支持 execCommand 的页面：更新 DOM 后显式通知框架。
+      el.replaceChildren(document.createTextNode(text));
+      el.dispatchEvent(new InputEvent('input', {
+        bubbles: true,
+        composed: true,
+        inputType: 'insertFromPaste',
+        data: text,
+      }));
+    } else {
+      // 部分编辑器不会把 execCommand 的 input 事件冒泡到框架根节点，补发一次。
+      el.dispatchEvent(new InputEvent('input', {
+        bubbles: true,
+        composed: true,
+        inputType: 'insertText',
+        data: text,
+      }));
+    }
+
+    // 将光标放到末尾，行为与用户粘贴文本一致。
+    const endRange = document.createRange();
+    endRange.selectNodeContents(el);
+    endRange.collapse(false);
+    selection.removeAllRanges();
+    selection.addRange(endRange);
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function editableText(el) {
+    return (el.innerText || el.textContent || '').trim();
   }
 
   /* ================= 带重试的填入 ================= */

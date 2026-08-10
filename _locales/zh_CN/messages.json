@@ -32,6 +32,12 @@
   "sidebarPromptUrlSent": {
     "message": "已通过 URL 发送"
   },
+  "sidebarPromptFillSent": {
+    "message": "已尝试自动填入，必要时可手动复制"
+  },
+  "sidebarCopy": {
+    "message": "复制"
+  },
   "menuSendTo": {
     "message": "发送到 AI在左右"
   },
@@ -163,6 +169,15 @@
   },
   "catChat": {
     "message": "对话聊天"
+  },
+  "optionsStartupSite": {
+    "message": "打开侧边栏时"
+  },
+  "optionsStartupSiteTip": {
+    "message": "可以固定打开一个 AI 网站，或继续使用上次打开的网站。"
+  },
+  "optionsStartupLast": {
+    "message": "上次打开的 AI 网站"
   },
   "catChinese": {
     "message": "国产 AI"
